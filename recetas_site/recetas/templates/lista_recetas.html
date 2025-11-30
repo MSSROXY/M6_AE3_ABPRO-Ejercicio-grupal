@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block titulo %}Recetas{% endblock %}
+{% block contenido %}
+
+<h2>Todas las Recetas</h2>
+
+<div class="row">
+    {% for receta in recetas %}
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <img src="{{ receta.imagen.url }}" class="card-img-top">
+            <div class="card-body">
+                <h5 class="card-title">{{ receta.nombre }}</h5>
+                <a href="{% url 'detalle_receta' receta.id %}" class="btn btn-success">Ver Detalles</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

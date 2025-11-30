@@ -1,0 +1,17 @@
+
+{% extends 'base.html' %}
+{% block titulo %}Receta{{ receta.nombre }} {% endblock %}
+
+
+{% block contenido %}
+<h1>Probando</h1>
+<h1>{{ receta.nombre }}</h1>
+
+<img src="{{ receta.imagen.url }}" alt="{{ receta.nombre }}" width="300">
+
+<h3>Ingredientes</h3>
+<p>{{ receta.ingredientes }}</p>
+
+<h3>Instrucciones</h3>
+<p>{{ receta.instrucciones }}</p>
+{% endblock %}

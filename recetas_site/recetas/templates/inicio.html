@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+
+<div class="jumbotron bg-light p-5 rounded-3 mb-4">
+    <h1>Bienvenido a la App de Recetas</h1>
+    <p>Explora deliciosas recetas hechas con amor.</p>
+</div>
+
+<h2>Últimas Recetas</h2>
+<div class="row">
+  {% for receta in recetas %}
+    <div class="col-md-4">
+      <div class="card mb-3">
+        <img src="{{ receta.imagen.url }}" class="card-img-top">
+        <div class="card-body">
+          <h5 class="card-title">{{ receta.nombre }}</h5>
+          <p class="card-text">{{ receta.ingredientes|truncatechars:60 }}</p>
+          <a href="{% url 'detalle_receta' receta.id %}" class="btn btn-primary">Ver receta</a>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

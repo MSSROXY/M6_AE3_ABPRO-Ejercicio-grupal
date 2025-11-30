@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block titulo %}Contacto{% endblock %}
+{% block contenido %}
+
+<h2>Contacto</h2>
+
+{% if error %}
+<div class="alert alert-danger">Debes escribir un mensaje antes de enviar.</div>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <textarea name="mensaje" class="form-control mb-3" rows="4"></textarea>
+    <button class="btn btn-primary">Enviar</button>
+</form>
+
+{% endblock %}

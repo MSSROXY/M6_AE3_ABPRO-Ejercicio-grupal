@@ -1,0 +1,14 @@
+# Entornos virtuales
+mi_entorno/
+
+# Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Sistema
+.DS_Store
+
+# Logs
+*.log
